@@ -341,7 +341,7 @@ export const STATS = [
   { l: 'Adoption · Proofs of concept', n: '4 of 5', p: 'Proofs of concept now owned and run by the teams that asked', go: caseHref('claude-design-program'), c: 'Read the case →' },
 ]
 
-export const EMAIL = 'nishatanthraper@gmail.com'
+export const EMAIL = 'hello@nishatanthraper.com'
 export const LINKEDIN = 'https://linkedin.com/in/nishatanthraper'
 export const MEDIUM = 'https://medium.com/@nishatanthraper'
 

@@ -33,5 +33,6 @@
 .reach .title a:hover::after{transform:scaleX(1);transform-origin:left center}
 .reach p{font:var(--small);color:var(--muted);margin-top:var(--s2)}
 .reach p.title{margin-top:0;font:var(--title);color:var(--ink)}
-.copy{margin-left:var(--s2);font:var(--label);background:none;border:1px solid var(--line);border-radius:2px;color:var(--ink);padding:4px 10px;cursor:pointer;vertical-align:middle}
+.copy{margin-left:var(--s2);font:var(--label);background:none;border:1px solid var(--line);border-radius:2px;color:var(--ink);padding:6px;cursor:pointer;vertical-align:middle;display:inline-flex}
 @media (max-width:900px){.about{grid-template-columns:minmax(0,1fr);gap:var(--s6);padding-top:var(--s6)}.side{position:static}.reach .rw{grid-template-columns:minmax(0,1fr);gap:var(--s1)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
