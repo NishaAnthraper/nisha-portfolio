@@ -1,0 +1,34 @@
+/* Tokens and base: paper, ink, one red. EB Garamond + Instrument Sans. */
+/* VOICE: an editorial book, quiet and exact.
+   IDEA: the reference system, set for Nisha: paper, ink, one red.
+   PICTURE: schematics in beige plates; a red close whose edge arrives in bits.
+   COLOUR and TYPE: paper #faf8f4, ink #111, red #ca0606; EB Garamond + Instrument Sans.
+   LAYOUT: 1040 content, 336 rail + 688 column, 24 gutter, hairlines. */
+:root{color-scheme:light;--paper:#faf8f4;--ink:#111111;--text:#3d3d3d;--muted:#696969;--line:#e2ded6;--slot:#efebe4;--star:#ca0606;--white:#fff;
+--serif:"EB Garamond",Garamond,"Times New Roman",serif;--sans:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+--display:400 56px/60px var(--serif);--title:400 32px/38px var(--serif);--subtitle:400 22px/28px var(--serif);--body:400 14px/22px var(--sans);--body-medium:500 14px/22px var(--sans);--small:400 13px/20px var(--sans);--label:500 13px/20px var(--sans);--stat-label:600 10px/14px var(--sans);
+--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:64px;--s8:96px;--content:1040px;--rail:336px;--column:688px;--gutter:24px;--ease:cubic-bezier(.22,1,.36,1);--swing:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--text);font:var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:calc(var(--content) + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
+.display{font:var(--display);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.title{font:var(--title);letter-spacing:-.005em;color:var(--ink);text-wrap:pretty}
+.subtitle{font:var(--subtitle);color:var(--ink)}
+.label{font:var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.slabel{font:var(--stat-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.link{font:var(--body-medium);color:var(--ink);text-decoration:none;display:inline-flex}
+.link,.cta,.ul{position:relative}
+.link::after,.cta::after,.ul::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .6s var(--swing);pointer-events:none}
+@media (hover:hover){.link:hover::after,.ul:hover::after,.case-row:hover .cta::after,.hero-stat:hover .cta::after,.sheet a:hover .ul::after,.phases a:hover .ul::after{transform:scaleX(1);transform-origin:left center}}
+.link:focus-visible::after{transform:scaleX(1)}
+.ph{border-bottom:1px dashed var(--muted);color:var(--muted)}
+.skip{position:absolute;left:var(--gutter);top:-60px;background:var(--ink);color:var(--paper);padding:8px 16px;font:var(--label);z-index:60;text-decoration:none}
+.skip:focus{top:8px}
+[data-enter]{opacity:0;transform:translateY(12px)}
+[data-enter].in{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.bits{position:absolute;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-enter]{opacity:1;transform:none}}

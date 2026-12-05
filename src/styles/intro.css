@@ -1,0 +1,6 @@
+/* The entrance: a red screen that opens in bits, once a session. */
+html[data-intro]:not([data-intro="run"]) body::after{content:"";position:fixed;inset:0;z-index:50;background:var(--star)}
+html[data-intro] [data-enter].in{opacity:0;transform:translateY(12px)}
+html[data-intro] .ey>span{animation-play-state:paused}
+html[data-intro-star] .nav__start svg{visibility:hidden}
+.intro{position:fixed;inset:0;z-index:50;width:100%;height:100%;pointer-events:none}

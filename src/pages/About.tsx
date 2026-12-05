@@ -1,0 +1,92 @@
+// About: portrait and practice on the left, bio, experience and writing on the right.
+import { useEffect, useState } from 'react'
+import { EXPERIENCE, WRITING, LINKEDIN, MEDIUM } from '../data/content'
+import { RedStar } from '../components/Icons'
+
+export function About() {
+  // Add about.jpg to the public folder and it appears here; until then, the red star holds the space.
+  const [portrait, setPortrait] = useState<string | null>(null)
+  useEffect(() => {
+    const src = import.meta.env.BASE_URL + 'about.jpg'
+    const img = new Image()
+    img.onload = () => setPortrait(src)
+    img.src = src
+  }, [])
+
+  return (
+    <div className="wrap about">
+      <aside className="side" data-enter>
+        <div className="portrait">{portrait ? <img src={portrait} alt="Nisha Anthraper" /> : <RedStar />}</div>
+        <div>
+          <h2 className="subtitle">Nisha Anthraper</h2>
+          <p>Based in the United States.</p>
+        </div>
+        <div>
+          <span className="slabel">Practice</span>
+          <div className="rows">
+            <span>AI and agentic UX</span>
+            <span>Research-led strategy</span>
+            <span>Design systems and governance</span>
+            <span>Design-to-code</span>
+            <span>Building UX practice</span>
+          </div>
+        </div>
+        <div>
+          <span className="slabel">Tools</span>
+          <div className="rows">
+            <span>Figma, Figma MCP,</span>
+            <span>Claude Code, Claude Design</span>
+          </div>
+        </div>
+        <p className="links">
+          <a className="link" href={LINKEDIN}>LinkedIn ↗</a>
+          <a className="link" href={MEDIUM}>Medium ↗</a>
+        </p>
+      </aside>
+
+      <div className="about__intro">
+        <span className="label">About</span>
+        <h1 className="display" data-enter>Composition first, detail last.</h1>
+        <div className="bio" data-enter>
+          <p>
+            I lead UX vision and product strategy at Bristol Myers Squibb, from research and design to design systems and agentic workflows. After a decade building products, I focus on the work before design starts: reframing the problem and getting teams to the same truth.
+          </p>
+        </div>
+
+        <div className="jobs-head">
+          <span className="label">Experience</span>
+          <span className="slabel">2015 to now</span>
+        </div>
+        <ul className="jobs">
+          {EXPERIENCE.map((x) => (
+            <li className={'job' + (x.cur ? ' cur' : '')} key={x.r}>
+              <h3 className="subtitle">{x.c}</h3>
+              <span className="yr">{x.y}</span>
+              <span className="r">{x.r}</span>
+              {x.d && <p className="d">{x.d}</p>}
+            </li>
+          ))}
+        </ul>
+
+        <div className="jobs-head">
+          <span className="label">Speaking and writing</span>
+        </div>
+        <ul className="writes">
+          {WRITING.map((w) => (
+            <li key={w[2]}>
+              <h3 className="subtitle">{w[2]}</h3>
+              <span className="yr" style={{ font: 'var(--small)', color: 'var(--muted)' }}>{w[0]}</span>
+              <span className="r">{w[1]} · {w[3]}</span>
+            </li>
+          ))}
+        </ul>
+
+        <p className="title close-line">Open to conversations about UX leadership and building design teams.</p>
+        <p className="close-links">
+          <a className="link" href="#contact">Get in touch →</a>
+          <a className="link" href={LINKEDIN}>LinkedIn ↗</a>
+        </p>
+      </div>
+    </div>
+  )
+}
