@@ -1,8 +1,12 @@
+'use client'
 // Contact: one heading, four ways to reach Nisha.
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useEnter } from '../lib/hooks'
 import { EMAIL, LINKEDIN, MEDIUM } from '../data/content'
 
-export function Contact() {
+export function ContactView() {
+  const root = useRef<HTMLDivElement>(null)
+  useEnter(root)
   const [copy, setCopy] = useState('Copy')
   const copyEmail = async () => {
     try {
@@ -15,9 +19,9 @@ export function Contact() {
   }
 
   return (
-    <div className="wrap contact">
+    <div className="wrap contact" ref={root}>
       <span className="label">Contact</span>
-      <h1 className="display" data-bits data-enter>Let's talk.</h1>
+      <h1 className="display" data-bits data-enter>Let’s talk.</h1>
       <p className="lead" data-enter>Open to UX leadership conversations. Email is the fastest way to reach me.</p>
       <div className="reach" data-enter>
         <div className="rh"><span className="label">Reach me</span></div>

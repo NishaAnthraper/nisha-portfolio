@@ -1,147 +1,94 @@
 # Nisha Anthraper · Portfolio
 
-My portfolio, built with **React**, **TypeScript**, **Vite** and **UI SDK**.
+Built with **Next.js**, **React**, **TypeScript** and **UI SDK**. Published by **Vercel**.
 
 ---
 
-## 1. Run it on your computer
-
-You need **Node.js** (version 20 or newer). Get it from nodejs.org.
-
-Open Terminal in this folder and run:
+## Run it on your computer
 
 ```bash
-npm install      # once: downloads React, Vite and UI SDK into node_modules/
-npm run dev      # starts a live preview at http://localhost:5173
+npm install      # once, and again whenever package.json changes
+npm run dev      # live preview at http://localhost:3000
 ```
 
-Leave `npm run dev` running. Every time you save a file, the browser updates by itself.
-Press `Ctrl + C` in Terminal to stop it.
+Every saved file updates the preview. `Ctrl + C` stops it.
 
 ---
 
-## 2. Where everything is
+## Where everything is
 
 ```
 nisha-portfolio/
-├── index.html              The one HTML page. React draws everything inside <div id="root">.
-├── public/                 Files served as they are: photos, favicon.
-│   ├── hero.jpg            Hero photo, colour (shown on hover)
-│   └── hero-bw.jpg         Hero photo, black and white
 ├── src/
-│   ├── main.tsx            Starts React and loads the CSS.
-│   ├── App.tsx             The frame: header, the current page, footer. Picks the page from the address.
-│   ├── data/
-│   │   └── content.tsx     ★ ALL THE WORDS. Cases, stats, experience, writing. Edit copy here.
-│   ├── pages/              One file per page.
-│   │   ├── Home.tsx        Hero, photo, stats, case tabs
-│   │   ├── CasePage.tsx    A case study, with the step player
-│   │   ├── About.tsx
-│   │   └── Contact.tsx
-│   ├── components/         Pieces used on more than one page.
-│   │   ├── Header.tsx      Nav, Projects sheet, phone menu
-│   │   ├── Footer.tsx      The red footer
-│   │   ├── CaseRow.tsx     One case in the home list
-│   │   ├── Icons.tsx       Line icons and the red star
-│   │   ├── Thumb.tsx       The small schematics beside each case
-│   │   └── Ph.tsx          <Ph> placeholder (dashed underline) and the meta line
-│   ├── effects/            The animations. Plain TypeScript that draws on <canvas>.
-│   │   ├── intro.ts        The red entrance, once per session
-│   │   ├── footerSky.ts    Footer: red in bits, stars, Taurus, pointer links
-│   │   ├── pixelDissolve.ts  Headlines break into pixels near the pointer
-│   │   └── sound.ts        The little arcade notes
-│   ├── lib/                Helpers: easing maths, the star shape, small React hooks.
-│   ├── styles/             The CSS, one file per area. Tokens (colours, type, spacing) are in base.css.
-│   └── assets/signature.svg
-├── AGENTS.md               Notes for AI coding agents (Claude Code) working in this project.
-└── .github/workflows/deploy.yml   Publishes to GitHub Pages on every push (optional, see 4b).
+│   ├── app/                    ★ ONE FOLDER PER ADDRESS. Next.js turns these into pages.
+│   │   ├── layout.tsx          The frame around every page: fonts, CSS, header, footer
+│   │   ├── page.tsx            /                    (home)
+│   │   ├── about/page.tsx      /about
+│   │   ├── contact/page.tsx    /contact
+│   │   ├── work/[slug]/page.tsx  /work/<case>       one file serves every case study
+│   │   └── not-found.tsx       shown for addresses that don't exist
+│   ├── views/                  What each page shows (Home, Case, About, Contact)
+│   ├── data/content.tsx        ★ ALL THE WORDS: cases, stats, experience, writing
+│   ├── components/             Parts used on several pages: header, footer, case rows, icons
+│   ├── effects/                Animations: entrance, footer sky, pixel dissolve, sound
+│   ├── lib/                    Helpers: easing maths, the star shape, small React hooks
+│   └── styles/                 The CSS. Colours, fonts and spacing are at the top of base.css
+├── public/                     Files served as they are: photos, signature, icon
+├── next.config.ts              Next.js settings
+├── vercel.json                 Tells Vercel this is a Next.js project
+├── AGENTS.md                   Notes for AI coding tools (Claude Code)
+└── package.json                Packages and commands
 ```
 
-**The pattern to learn:** words live in `data/`, layout lives in `pages/` and `components/`,
-looks live in `styles/`, motion lives in `effects/`. Each kind of change has one home.
+**How addresses work:** a folder in `src/app` with a `page.tsx` inside becomes an address.
+`src/app/about/page.tsx` is `yourdomain.com/about`. A folder name in square brackets,
+like `[slug]`, fills in from data: `work/[slug]` becomes `/work/avalara`,
+`/work/claude-design-program` and so on, one for each case in `content.tsx`.
+
+**Server and client:** files that start with `'use client'` run in the visitor's browser
+(anything with clicks, state or animation). Files without it run when the site is built,
+and send finished HTML. That's why every page now arrives with its text already in it,
+which search engines can read.
 
 ---
 
-## 3. Common edits
+## Common edits
 
 | I want to… | Open |
 |---|---|
 | Change a stat, a case's text, my experience | `src/data/content.tsx` |
 | Fill a placeholder | Search the project for `<Ph>` |
-| Add a case study | Copy one object in `CASES` in `content.tsx`. Its `slug` becomes the address: `#my-new-case` |
-| Change a colour, font or spacing everywhere | `src/styles/base.css`, the `:root` block at the top |
-| Change the hero headline | `src/pages/Home.tsx` |
-| Swap the hero photo | Replace `public/hero.jpg` and `public/hero-bw.jpg` (same names) |
-| Add an About photo | Put `about.jpg` in `public/`. It appears by itself. |
+| Add a case study | Copy one object in `CASES` in `content.tsx`. It appears at `/work/<its slug>` |
+| Add a new page | Make a folder in `src/app` with a `page.tsx` inside |
+| Change a page's browser-tab title | The `metadata` line in that page's `page.tsx` |
+| Change colours, fonts, spacing | `src/styles/base.css`, the `:root` block |
+| Swap the hero photo | Replace `public/hero.jpg` and `public/hero-bw.jpg` |
+| Add an About photo | Put `about.jpg` in `public/` |
 
 ---
 
-## 4. Put it on GitHub and online
+## Publishing
 
-### 4a. First time: put the code on GitHub
-
-1. On github.com, click **New repository**. Name it `nisha-portfolio`. Leave every box unticked. Create.
-2. In Terminal, in this folder:
+Every push to `main` goes live through Vercel. For bigger changes, use a branch:
 
 ```bash
-git init                         # start tracking this folder
-git add .                        # stage every file (node_modules/ and dist/ are skipped by .gitignore)
-git commit -m "First version"    # save a snapshot
-git branch -M main               # name the main line "main"
-git remote add origin https://github.com/YOUR-USERNAME/nisha-portfolio.git
-git push -u origin main          # upload
-```
-
-### 4b. Publish it. Pick one.
-
-**Vercel (simplest):** sign in at vercel.com with GitHub → **Add New → Project** → pick `nisha-portfolio` → **Deploy**.
-It detects Vite by itself. You get an address like `nisha-portfolio.vercel.app`, and you can add your own domain later.
-
-**GitHub Pages (free, stays inside GitHub):** in your repository go to **Settings → Pages**, and under **Source** choose **GitHub Actions**.
-The workflow in `.github/workflows/deploy.yml` then builds and publishes the site on every push, at
-`https://YOUR-USERNAME.github.io/nisha-portfolio/`.
-
-### 4c. Every change after that
-
-```bash
-npm run dev                       # preview while you edit
+git checkout -b my-change          # new branch
+# edit, then:
 git add .
-git commit -m "Say what changed"  # e.g. "Add BMS AI case"
-git push                          # the live site updates in about a minute
+git commit -m "What changed"
+git push -u origin my-change       # first push of a branch; plain git push after
 ```
 
----
-
-## 5. Where UI SDK is used
-
-UI SDK (`@ui-sdk/react`, from Vercel Labs) supplies **behaviour without looks**: keyboard support,
-focus and screen reader labels. All the styling is ours, hooked onto the `data-*` attributes it adds.
-
-| Where | Component | What it handles | Styled by |
-|---|---|---|---|
-| Home, case tabs | `Tabs`, `TabsList`, `TabsTab`, `TabsPanel`, `TabsIndicator` | Arrow keys, ARIA, measuring the underline | `.tab[data-selected]`, `.tabs__bar` in `home.css` |
-| Case, step player | `Tabs` (controlled) | Arrow keys between steps, ARIA | `.fn[data-selected]`, `.detail` in `case.css` |
-
-Docs: https://ui-sdk.dev/docs, and offline in `node_modules/@ui-sdk/react/docs/`.
-
----
-
-## 6. The words you'll see
-
-- **Component**: a function that returns a piece of page, like `<Footer />`. Written in `.tsx` files.
-- **Props**: what you pass into a component, like `<CaseRow c={case} />`.
-- **State** (`useState`): a value that, when it changes, redraws the component. The selected tab is state.
-- **Effect** (`useEffect`): code that runs after drawing, to talk to the browser (start an animation, listen for scroll).
-- **TypeScript**: JavaScript with types. `type Case = { title: string, … }` means every case must have a title, and the editor warns you if one doesn't.
-- **Build** (`npm run build`): turns all of this into plain HTML, CSS and JS in `dist/`. That folder is what goes online.
+Vercel gives the branch a preview link (Deployments tab). When it's right, open a pull
+request on GitHub and merge it into `main` to go live.
 
 ---
 
 ## Commands
 
 ```bash
-npm run dev       # live preview
-npm run build     # check types and build into dist/
-npm run preview   # serve the built dist/ to check it before publishing
-npm run lint      # point out likely mistakes
+npm run dev      # live preview
+npm run build    # build the site and check for errors (what Vercel runs)
+npm start        # run the built site locally, after npm run build
+npm run lint     # point out likely mistakes
 ```

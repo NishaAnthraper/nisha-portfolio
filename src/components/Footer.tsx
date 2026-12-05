@@ -1,6 +1,9 @@
+'use client'
 // The red footer with its sky. The drawing lives in effects/footerSky.ts; this file is the markup.
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { startFooterSky } from '../effects/footerSky'
+import { useEnter } from '../lib/hooks'
 
 export function Footer() {
   const fx = useRef<HTMLElement>(null)
@@ -9,6 +12,7 @@ export function Footer() {
   const spot = useRef<HTMLDivElement>(null)
 
   useEffect(() => startFooterSky(fx.current!, sky.current!, inner.current!, spot.current!), [])
+  useEnter(fx)
 
   return (
     <footer className="fx" ref={fx}>
@@ -22,7 +26,7 @@ export function Footer() {
           Open to conversations about UX leadership, design strategy, and building teams in regulated spaces.
         </p>
         <p className="fx__more" data-enter>
-          <a className="link" href="#about">More about me →</a>
+          <Link className="link" href="/about">More about me →</Link>
         </p>
         <p className="fx__name" role="img" aria-label="Nisha Anthraper" />
       </div>

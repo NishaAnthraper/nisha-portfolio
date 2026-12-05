@@ -1,16 +1,29 @@
+'use client'
 // The sticky header: name, links, a Projects sheet that opens on hover or press, and the phone menu.
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ALL, CASES, TABS, LINKEDIN, EMAIL, isCase } from '../data/content'
+import { ALL, CASES, TABS, LINKEDIN, EMAIL, caseHref, isCase } from '../data/content'
 import { Chevron, Icon, RedStar } from './Icons'
 
 export type PageKey = 'home' | 'case' | 'about' | 'contact'
 
-export function Header({ page, hash }: { page: PageKey; hash: string }) {
+/** Which nav item to underline for an address. */
+export function pageOf(path: string): PageKey {
+  if (path.startsWith('/work/')) return 'case'
+  if (path === '/about') return 'about'
+  if (path === '/contact') return 'contact'
+  return 'home'
+}
+
+export function Header() {
+  const path = usePathname() // the page's address; opening a new page closes the menus
+  const page = pageOf(path)
   // Each menu remembers the page it was opened on, so going to a new page closes it.
   const [sheetOn, setSheetOn] = useState<string | null>(null)
   const [menuOn, setMenuOn] = useState<string | null>(null)
-  const sheetOpen = sheetOn === hash
-  const menuOpen = menuOn === hash
+  const sheetOpen = sheetOn === path
+  const menuOpen = menuOn === path
   const [subOpen, setSubOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pinned = useRef(false) // opened by a press, so it stays open when the pointer leaves
@@ -23,7 +36,7 @@ export function Header({ page, hash }: { page: PageKey; hash: string }) {
   const setSheet = (open: boolean, pin = false) => {
     clearTimeout(timer.current)
     pinned.current = open && pin
-    setSheetOn(open ? hash : null)
+    setSheetOn(open ? path : null)
   }
   const closeMenu = (refocus = false) => {
     setMenuOn(null)
@@ -76,12 +89,12 @@ export function Header({ page, hash }: { page: PageKey; hash: string }) {
         }}
       >
         <nav className="wrap nav" aria-label="Main">
-          <a className="nav__start" href="#home" aria-label="Nisha Anthraper, home">
+          <Link className="nav__start" href="/" aria-label="Nisha Anthraper, home">
             <RedStar />
             <span className="nav__otw ul">Nisha Anthraper</span>
-          </a>
+          </Link>
           <div className="nav__links">
-            <a href="#home" className={page === 'home' ? 'on' : undefined}>Home</a>
+            <Link href="/" className={page === 'home' ? 'on' : undefined}>Home</Link>
             <button
               type="button"
               ref={projBtn}
@@ -98,8 +111,8 @@ export function Header({ page, hash }: { page: PageKey; hash: string }) {
             >
               Projects <Chevron />
             </button>
-            <a href="#about" className={page === 'about' ? 'on' : undefined}>About</a>
-            <a href="#contact" className={page === 'contact' ? 'on' : undefined}>Contact</a>
+            <Link href="/about" className={page === 'about' ? 'on' : undefined}>About</Link>
+            <Link href="/contact" className={page === 'contact' ? 'on' : undefined}>Contact</Link>
           </div>
           <div className="nav__end">
             <a className="ul" href={LINKEDIN}>LinkedIn</a>
@@ -111,7 +124,7 @@ export function Header({ page, hash }: { page: PageKey; hash: string }) {
             aria-label="Open menu"
             aria-expanded={menuOpen}
             onClick={() => {
-              setMenuOn(hash)
+              setMenuOn(path)
               requestAnimationFrame(() => closeBtn.current?.focus())
             }}
           >
@@ -131,10 +144,10 @@ export function Header({ page, hash }: { page: PageKey; hash: string }) {
                   {ALL.filter((c) => c.tab === t.id && !('ph' in c && c.ph)).map((c) =>
                     isCase(c) ? (
                       <li key={c.slug}>
-                        <a href={'#' + c.slug}>
+                        <Link href={caseHref(c.slug)} onClick={() => setSheet(false)}>
                           <small>{c.label} · {c.domain}</small>
                           <span className="ul">{c.title}</span>
-                        </a>
+                        </Link>
                       </li>
                     ) : (
                       <li key={c.label}>
@@ -158,33 +171,33 @@ export function Header({ page, hash }: { page: PageKey; hash: string }) {
         aria-modal="true"
         aria-label="Menu"
         onClick={(e) => {
-          if ((e.target as HTMLElement).closest('a[href^="#"]')) closeMenu()
+          if ((e.target as HTMLElement).closest('a[href^="/"]')) closeMenu()
         }}
       >
         <div className="mm__head">
-          <a className="nav__start" href="#home">
+          <Link className="nav__start" href="/">
             <RedStar />
             <span className="nav__otw">Nisha Anthraper</span>
-          </a>
+          </Link>
           <button className="mm__x" type="button" aria-label="Close menu" ref={closeBtn} onClick={() => closeMenu(true)} />
         </div>
         <ul className="l">
-          <li><a href="#home">Home</a></li>
+          <li><Link href="/">Home</Link></li>
           <li>
             <button type="button" aria-expanded={subOpen} onClick={() => setSubOpen(!subOpen)}>
               Projects <Chevron size={14} width={1.1} />
             </button>
             <div className={'mm__sub' + (subOpen ? ' open' : '')}>
               {CASES.map((c) => (
-                <a key={c.slug} href={'#' + c.slug}>
+                <Link key={c.slug} href={caseHref(c.slug)}>
                   <small>{c.label}</small>
                   {c.title}
-                </a>
+                </Link>
               ))}
             </div>
           </li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><Link href="/about">About</Link></li>
+          <li><Link href="/contact">Contact</Link></li>
         </ul>
         <div className="mm__reach">
           <a href={'mailto:' + EMAIL}>Email</a>

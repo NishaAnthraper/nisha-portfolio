@@ -1,10 +1,13 @@
+'use client'
 // A case page: summary, a step player that plays itself, at a glance, contents and chapters.
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
-import { CASES, type Case } from '../data/content'
+import Link from 'next/link'
+import { CASES, caseHref, type Case } from '../data/content'
 import { Icon } from '../components/Icons'
 import { Meta } from '../components/Ph'
 import { reduce } from '../lib/motion'
+import { useEnter } from '../lib/hooks'
 
 const STEP_MS = 4200 // how long each step shows while the player plays
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -132,9 +135,12 @@ const toChapter = (k: number) => (e: MouseEvent) => {
   document.getElementById('ch-' + k)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
 }
 
-export function CasePage({ c }: { c: Case }) {
+export function CaseView({ slug }: { slug: string }) {
+  const c = CASES.find((x) => x.slug === slug)!
   const next = CASES[(CASES.indexOf(c) + 1) % CASES.length]
   const [current, setCurrent] = useState<number | null>(null)
+  const root = useRef<HTMLElement>(null)
+  useEnter(root)
 
   // highlight the chapter being read in the contents
   useEffect(() => {
@@ -147,7 +153,7 @@ export function CasePage({ c }: { c: Case }) {
   }, [c])
 
   return (
-    <article className="wrap">
+    <article className="wrap" ref={root}>
       <header className="case-hero">
         <Meta {...c} />
         <h1 className="display">{c.title}</h1>
@@ -189,7 +195,7 @@ export function CasePage({ c }: { c: Case }) {
           <div className="sec-head"><span className="label">Five steps</span></div>
           <div className="phases">
             {c.phases.map((p, k) => (
-              <a href={'#' + c.slug} onClick={toChapter(p[3])} key={p[1]}>
+              <a href={'#ch-' + p[3]} onClick={toChapter(p[3])} key={p[1]}>
                 <Icon name={p[0]} />
                 <span className="slabel">Step {k + 1}</span>
                 <span className="ul">{p[1]}</span>
@@ -204,7 +210,7 @@ export function CasePage({ c }: { c: Case }) {
         <nav className="toc" aria-label="Contents">
           <span className="label" style={{ marginBottom: 8 }}>Contents</span>
           {c.chapters.map((h, k) => (
-            <a href={'#' + c.slug} onClick={toChapter(k)} className={k === current ? 'on' : undefined} key={h.h}>
+            <a href={'#ch-' + k} onClick={toChapter(k)} className={k === current ? 'on' : undefined} key={h.h}>
               <i>{pad(k + 1)}</i>
               {h.h}
             </a>
@@ -226,13 +232,13 @@ export function CasePage({ c }: { c: Case }) {
           <span className="label">Next case</span>
           <span className="label">{pad(CASES.indexOf(next) + 1)} / {pad(CASES.length)}</span>
         </div>
-        <a className="next__row case-row" href={'#' + next.slug}>
+        <Link className="next__row case-row" href={caseHref(next.slug)}>
           <span className="meta">{next.label} · {next.year}</span>
           <span>
             <span className="title" style={{ display: 'block' }}>{next.title}</span>
             <span className="cta">Read the case →</span>
           </span>
-        </a>
+        </Link>
       </section>
     </article>
   )

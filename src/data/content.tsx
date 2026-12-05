@@ -128,7 +128,7 @@ export const CASES: Case[] = [
         h: 'Proofs of concept',
         body: (
           <>
-            <p>A selection of the program's proofs of concept.</p>
+            <p>A selection of the program’s proofs of concept.</p>
             <table className="t">
               <thead>
                 <tr><th>Proof of concept</th><th>The request</th><th>Outcome</th><th>Status</th></tr>
@@ -179,7 +179,7 @@ export const CASES: Case[] = [
         h: "What this case doesn't cover",
         body: (
           <>
-            <p>This case shows how the program runs, redrawn without internal material. It doesn't show:</p>
+            <p>This case shows how the program runs, redrawn without internal material. It doesn’t show:</p>
             <ul>
               <li>Screens and data from the proofs of concept. They belong to the teams that own them.</li>
               <li><Ph>Add anything else you are leaving out, and why.</Ph></li>
@@ -218,7 +218,7 @@ export const CASES: Case[] = [
         h: 'Context',
         body: (
           <>
-            <p>Leading UX and product in an enterprise means every decision is downstream of a conversation, with engineering, leadership, compliance, operations and more. The challenge isn't access to those conversations. It's that they fragment across workstreams, pile up faster than anyone can synthesize them, and the signal disappears between meetings.</p>
+            <p>Leading UX and product in an enterprise means every decision is downstream of a conversation, with engineering, leadership, compliance, operations and more. The challenge isn’t access to those conversations. It’s that they fragment across workstreams, pile up faster than anyone can synthesize them, and the signal disappears between meetings.</p>
             <p>The cost was decisions made without the full picture, and the overhead of rebuilding context every time things shifted. Project management tools track tasks, not the conversations behind them.</p>
           </>
         ),
@@ -279,7 +279,7 @@ export const CASES: Case[] = [
         h: 'Context',
         body: (
           <>
-            <p>WorkRamp was the unified learning platform at Avalara, a fintech company, replacing a set of departmental systems for its global workforce. It was live, but adoption was uneven and the reasons weren't understood.</p>
+            <p>WorkRamp was the unified learning platform at Avalara, a fintech company, replacing a set of departmental systems for its global workforce. It was live, but adoption was uneven and the reasons weren’t understood.</p>
             <p>Stakeholders had different theories and priorities, so the first task was aligning on a shared research agenda.</p>
           </>
         ),
@@ -292,7 +292,7 @@ export const CASES: Case[] = [
         h: 'Key decisions',
         body: (
           <>
-            <p>Each method answered what the others couldn't. A heuristic evaluation covered the product. A survey with 512 responses gave statistical confidence. Eighteen moderated sessions gave the why.</p>
+            <p>Each method answered what the others couldn’t. A heuristic evaluation covered the product. A survey with 512 responses gave statistical confidence. Eighteen moderated sessions gave the why.</p>
             <p>The output was a prioritized action plan mapped to adoption goals: a decision the product team could act on, not a report that would sit unread.</p>
           </>
         ),
@@ -302,8 +302,8 @@ export const CASES: Case[] = [
         body: (
           <>
             <ul>
-              <li>Learners bypassed filters because they weren't visible, defaulted to quick search, and didn't know more modules existed.</li>
-              <li>Managers engaged little because access restrictions didn't match their responsibilities.</li>
+              <li>Learners bypassed filters because they weren’t visible, defaulted to quick search, and didn’t know more modules existed.</li>
+              <li>Managers engaged little because access restrictions didn’t match their responsibilities.</li>
               <li>Administrators lacked in-platform guidance for creating content, which left gaps in quality and coverage.</li>
             </ul>
             <p>
@@ -314,7 +314,7 @@ export const CASES: Case[] = [
       },
       {
         h: 'Reflection',
-        body: <p>Evidence doesn't align an organization on its own; people do. I now begin any study by asking who has to act on the result, and I bring them in before the first interview.</p>,
+        body: <p>Evidence doesn’t align an organization on its own; people do. I now begin any study by asking who has to act on the result, and I bring them in before the first interview.</p>,
       },
     ],
   },
@@ -325,15 +325,20 @@ export const EXTRA: Extra[] = [
   { tab: 'ai', label: 'Bristol Myers Squibb', domain: 'AI products', year: '2026', thumb: 'ph', ph: true },
 ]
 
+/** The address of a case page. */
+export function caseHref(slug: string) {
+  return '/work/' + slug
+}
+
 export const ALL: (Case | Extra)[] = [...CASES, ...EXTRA]
 export const isCase = (c: Case | Extra): c is Case => 'slug' in c
 
 /** The four highlight cards under the hero. */
 export const STATS = [
-  { l: 'Scale · AI-ready design system', n: '80%', p: 'Of Flagship and Growth brands, across markets, on my system', go: '#claude-design-program', c: 'Read the case →' },
-  { l: 'Speed · Content production', n: '15 to ½ day', p: 'From brief to review-ready asset, agency versus in-house', go: '#claude-design-program', c: 'Read the case →' },
-  { l: 'Reach · AI design', n: '3', p: 'Designer-less business functions I enabled to design with AI', go: '#claude-design-program', c: 'Read the case →' },
-  { l: 'Adoption · Proofs of concept', n: '4 of 5', p: 'Proofs of concept now owned and run by the teams that asked', go: '#claude-design-program', c: 'Read the case →' },
+  { l: 'Scale · AI-ready design system', n: '80%', p: 'Of Flagship and Growth brands, across markets, on my system', go: caseHref('claude-design-program'), c: 'Read the case →' },
+  { l: 'Speed · Content production', n: '15 to ½ day', p: 'From brief to review-ready asset, agency versus in-house', go: caseHref('claude-design-program'), c: 'Read the case →' },
+  { l: 'Reach · AI design', n: '3', p: 'Designer-less business functions I enabled to design with AI', go: caseHref('claude-design-program'), c: 'Read the case →' },
+  { l: 'Adoption · Proofs of concept', n: '4 of 5', p: 'Proofs of concept now owned and run by the teams that asked', go: caseHref('claude-design-program'), c: 'Read the case →' },
 ]
 
 export const EMAIL = 'nishatanthraper@gmail.com'
