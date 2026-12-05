@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import { startFooterSky } from '../effects/footerSky'
 import { useEnter } from '../lib/hooks'
+import { Arrow } from './Icons'
 
 export function Footer() {
   const fx = useRef<HTMLElement>(null)
@@ -26,7 +27,7 @@ export function Footer() {
           Open to conversations about UX leadership, design strategy, and building teams in regulated spaces.
         </p>
         <p className="fx__more" data-enter>
-          <Link className="link" href="/about">More about me →</Link>
+          <Link className="link" href="/about">More about me<Arrow /></Link>
         </p>
         <p className="fx__name" role="img" aria-label="Nisha Anthraper" />
       </div>

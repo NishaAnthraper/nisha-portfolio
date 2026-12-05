@@ -1,6 +1,7 @@
 // One case in the home page's list: meta line, title, one-line card and a schematic.
 import Link from 'next/link'
 import { caseHref, isCase, type Case, type Extra } from '../data/content'
+import { Arrow } from './Icons'
 import { Meta, Ph } from './Ph'
 import { Thumb } from './Thumb'
 
@@ -30,7 +31,7 @@ export function CaseRow({ c }: { c: Case | Extra }) {
             <>
               <span>{c.read} read</span>
               <span aria-hidden="true">·</span>
-              <span className="cta" aria-hidden="true">Read the case →</span>
+              <span className="cta" aria-hidden="true">Read the case<Arrow /></span>
             </>
           ) : (
             <span>Case in progress</span>

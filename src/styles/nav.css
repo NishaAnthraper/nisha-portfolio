@@ -10,7 +10,7 @@ header.top.scrolled::after{opacity:1}
 .nav__links>a,.nav__links>button{font:var(--body);color:var(--muted);text-decoration:none;background:none;border:0;padding:6px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;position:relative}
 .nav__links>a:hover,.nav__links>button:hover,.nav__links .on{color:var(--ink)}
 .nav__links .on::before{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--ink)}
-.chev{width:10px;height:10px;transition:transform .3s var(--ease)}
+.chev{width:14px;height:14px;transition:transform .3s var(--ease)}
 button[aria-expanded=true] .chev{transform:rotate(180deg)}
 .nav__end{justify-self:end;display:flex;gap:var(--s4)}
 .nav__end a{font:var(--body-medium);color:var(--ink);text-decoration:none}

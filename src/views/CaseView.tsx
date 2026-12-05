@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
 import Link from 'next/link'
 import { CASES, caseHref, type Case } from '../data/content'
-import { Icon } from '../components/Icons'
+import { Arrow, Icon } from '../components/Icons'
 import { Meta } from '../components/Ph'
 import { reduce } from '../lib/motion'
 import { useEnter } from '../lib/hooks'
@@ -236,7 +236,7 @@ export function CaseView({ slug }: { slug: string }) {
           <span className="meta">{next.label} · {next.year}</span>
           <span>
             <span className="title" style={{ display: 'block' }}>{next.title}</span>
-            <span className="cta">Read the case →</span>
+            <span className="cta">Read the case<Arrow /></span>
           </span>
         </Link>
       </section>

@@ -20,7 +20,8 @@ a{color:inherit}
 .subtitle{font:var(--subtitle);color:var(--ink)}
 .label{font:var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 .slabel{font:var(--stat-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.link{font:var(--body-medium);color:var(--ink);text-decoration:none;display:inline-flex}
+.link{font:var(--body-medium);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.arrow{display:inline-block;width:1em;height:1em;margin-left:.3em;vertical-align:-.125em;flex:none}
 .link,.cta,.ul{position:relative}
 .link::after,.cta::after,.ul::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .6s var(--swing);pointer-events:none}
 @media (hover:hover){.link:hover::after,.ul:hover::after,.case-row:hover .cta::after,.hero-stat:hover .cta::after,.sheet a:hover .ul::after,.phases a:hover .ul::after{transform:scaleX(1);transform-origin:left center}}

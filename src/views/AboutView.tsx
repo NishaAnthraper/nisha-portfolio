@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { useEnter } from '../lib/hooks'
 import { EXPERIENCE, WRITING, LINKEDIN, MEDIUM } from '../data/content'
-import { RedStar } from '../components/Icons'
+import { Arrow, RedStar } from '../components/Icons'
 
 export function AboutView() {
   const root = useRef<HTMLDivElement>(null)
@@ -48,8 +48,8 @@ export function AboutView() {
           </div>
         </div>
         <p className="links">
-          <a className="link" href={LINKEDIN}>LinkedIn ↗</a>
-          <a className="link" href={MEDIUM}>Medium ↗</a>
+          <a className="link" href={LINKEDIN}>LinkedIn<Arrow out /></a>
+          <a className="link" href={MEDIUM}>Medium<Arrow out /></a>
         </p>
       </aside>
 
@@ -92,8 +92,8 @@ export function AboutView() {
 
         <p className="title close-line">Open to conversations about UX leadership and building design teams.</p>
         <p className="close-links">
-          <Link className="link" href="/contact">Get in touch →</Link>
-          <a className="link" href={LINKEDIN}>LinkedIn ↗</a>
+          <Link className="link" href="/contact">Get in touch<Arrow /></Link>
+          <a className="link" href={LINKEDIN}>LinkedIn<Arrow out /></a>
         </p>
       </div>
     </div>

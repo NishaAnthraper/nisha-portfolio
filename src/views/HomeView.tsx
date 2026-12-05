@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useRef } from 'react'
 import { ALL, STATS, TABS, type TabId } from '../data/content'
 import { CaseRow } from '../components/CaseRow'
-import { Icon } from '../components/Icons'
+import { Arrow, Icon } from '../components/Icons'
 import { useEnter, useStored } from '../lib/hooks'
 import { reduce } from '../lib/motion'
 import { resetPixelDissolve } from '../effects/pixelDissolve'
@@ -61,7 +61,7 @@ export function HomeView() {
             <span className="slabel">{s.l}</span>
             <b>{s.n}</b>
             <p>{s.p}</p>
-            <span className="cta">{s.c}</span>
+            <span className="cta">{s.c}<Arrow /></span>
           </Link>
         ))}
       </section>

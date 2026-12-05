@@ -335,10 +335,10 @@ export const isCase = (c: Case | Extra): c is Case => 'slug' in c
 
 /** The four highlight cards under the hero. */
 export const STATS = [
-  { l: 'Scale · AI-ready design system', n: '80%', p: 'Of Flagship and Growth brands, across markets, on my system', go: caseHref('claude-design-program'), c: 'Read the case →' },
-  { l: 'Speed · Content production', n: '15 to ½ day', p: 'From brief to review-ready asset, agency versus in-house', go: caseHref('claude-design-program'), c: 'Read the case →' },
-  { l: 'Reach · AI design', n: '3', p: 'Designer-less business functions I enabled to design with AI', go: caseHref('claude-design-program'), c: 'Read the case →' },
-  { l: 'Adoption · Proofs of concept', n: '4 of 5', p: 'Proofs of concept now owned and run by the teams that asked', go: caseHref('claude-design-program'), c: 'Read the case →' },
+  { l: 'Scale · AI-ready design system', n: '80%', p: 'Of Flagship and Growth brands, across markets, on my system', go: caseHref('claude-design-program'), c: 'Read the case' },
+  { l: 'Speed · Content production', n: '15 to ½ day', p: 'From brief to review-ready asset, agency versus in-house', go: caseHref('claude-design-program'), c: 'Read the case' },
+  { l: 'Reach · AI design', n: '3', p: 'Designer-less business functions I enabled to design with AI', go: caseHref('claude-design-program'), c: 'Read the case' },
+  { l: 'Adoption · Proofs of concept', n: '4 of 5', p: 'Proofs of concept now owned and run by the teams that asked', go: caseHref('claude-design-program'), c: 'Read the case' },
 ]
 
 export const EMAIL = 'hello@nishatanthraper.com'
