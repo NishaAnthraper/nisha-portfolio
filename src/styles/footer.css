@@ -11,5 +11,5 @@
 .fx__more .link{color:var(--paper)}
 body[data-page=about] .fx__open,body[data-page=about] .fx__more{display:none}
 .fx__open.in{transition-delay:120ms}.fx__more.in{transition-delay:240ms}
-.fx__name{width:176px;aspect-ratio:2178/492;margin-top:var(--s7);background:var(--paper);-webkit-mask:url("../assets/signature.svg") center/contain no-repeat;mask:url("../assets/signature.svg") center/contain no-repeat}
+.fx__name{width:176px;aspect-ratio:2178/492;margin-top:var(--s7);background:var(--paper);-webkit-mask:url("/signature.svg") center/contain no-repeat;mask:url("/signature.svg") center/contain no-repeat}
 @media (max-width:560px){.fx__name{margin-top:var(--s6)}}

@@ -1,5 +1,9 @@
+'use client'
 // Home: hero, photo, four highlights, and the work in three tabs.
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
+import Image from 'next/image'
+import Link from 'next/link'
+import { useRef } from 'react'
 import { ALL, STATS, TABS, type TabId } from '../data/content'
 import { CaseRow } from '../components/CaseRow'
 import { Icon } from '../components/Icons'
@@ -7,22 +11,21 @@ import { useEnter, useStored } from '../lib/hooks'
 import { reduce } from '../lib/motion'
 import { resetPixelDissolve } from '../effects/pixelDissolve'
 
-const asset = (file: string) => import.meta.env.BASE_URL + file
-
-export function Home() {
+export function HomeView() {
+  const root = useRef<HTMLDivElement>(null)
   // the chosen tab is remembered in this browser between visits
   const [tab, setTab] = useStored<TabId>('na-tab', 'lead')
 
   // fade in anything new, such as the rows of a newly chosen tab
-  useEnter([tab])
+  useEnter(root, [tab])
 
   return (
-    <div className="wrap">
+    <div className="wrap" ref={root}>
       <section className="home-hero">
         <div className="home-hero__text">
           <p className="home-eyebrow">
             <span className="ey ey--name"><span>Nisha Anthraper</span></span>
-            <span className="ey ey--sep"><span>//</span></span>
+            <span className="ey ey--sep"><span>{'//'}</span></span>
             <span className="ey"><span>Forward-deployed design</span></span>
           </p>
           <h1 className="display" data-bits data-enter>
@@ -42,24 +45,24 @@ export function Home() {
             >
               Read the work
             </a>
-            <a className="link" href="#about">About me</a>
+            <Link className="link" href="/about">About me</Link>
           </p>
         </div>
         {/* the colour photo sits under a black and white copy that fades out on hover */}
         <figure className="reel reel--photo" data-enter>
-          <img className="reel__img" src={asset('hero.jpg')} alt="Nisha Anthraper" width={724} height={1013} />
-          <img className="reel__img reel__bw" src={asset('hero-bw.jpg')} alt="" aria-hidden="true" width={724} height={1013} />
+          <Image className="reel__img" src="/hero.jpg" alt="Nisha Anthraper" width={724} height={1013} sizes="288px" loading="eager" />
+          <Image className="reel__img reel__bw" src="/hero-bw.jpg" alt="" aria-hidden="true" width={724} height={1013} sizes="288px" loading="eager" />
         </figure>
       </section>
 
       <section className="hero-stats" aria-label="Highlights" data-enter>
         {STATS.map((s) => (
-          <a className="hero-stat" href={s.go} key={s.l}>
+          <Link className="hero-stat" href={s.go} key={s.l}>
             <span className="slabel">{s.l}</span>
             <b>{s.n}</b>
             <p>{s.p}</p>
             <span className="cta">{s.c}</span>
-          </a>
+          </Link>
         ))}
       </section>
 

@@ -1,5 +1,6 @@
 // One case in the home page's list: meta line, title, one-line card and a schematic.
-import { isCase, type Case, type Extra } from '../data/content'
+import Link from 'next/link'
+import { caseHref, isCase, type Case, type Extra } from '../data/content'
 import { Meta, Ph } from './Ph'
 import { Thumb } from './Thumb'
 
@@ -22,7 +23,7 @@ export function CaseRow({ c }: { c: Case | Extra }) {
     <article className="case-row">
       <div className="case-row__text">
         <Meta {...c} />
-        <h2 className="title">{isCase(c) ? <a href={'#' + c.slug}>{c.title}</a> : c.title}</h2>
+        <h2 className="title">{isCase(c) ? <Link href={caseHref(c.slug)}>{c.title}</Link> : c.title}</h2>
         <p>{c.card}</p>
         <p className="case-row__more">
           {isCase(c) ? (

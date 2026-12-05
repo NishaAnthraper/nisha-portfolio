@@ -1,22 +1,31 @@
+'use client'
 // About: portrait and practice on the left, bio, experience and writing on the right.
-import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
+import { useEnter } from '../lib/hooks'
 import { EXPERIENCE, WRITING, LINKEDIN, MEDIUM } from '../data/content'
 import { RedStar } from '../components/Icons'
 
-export function About() {
+export function AboutView() {
+  const root = useRef<HTMLDivElement>(null)
+  useEnter(root)
   // Add about.jpg to the public folder and it appears here; until then, the red star holds the space.
   const [portrait, setPortrait] = useState<string | null>(null)
   useEffect(() => {
-    const src = import.meta.env.BASE_URL + 'about.jpg'
+    const src = '/about.jpg'
     const img = new Image()
     img.onload = () => setPortrait(src)
     img.src = src
   }, [])
 
   return (
-    <div className="wrap about">
+    <div className="wrap about" ref={root}>
       <aside className="side" data-enter>
-        <div className="portrait">{portrait ? <img src={portrait} alt="Nisha Anthraper" /> : <RedStar />}</div>
+        <div className="portrait">
+          {/* a plain <img>: this photo is optional, so it isn't known when the site is built */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {portrait ? <img src={portrait} alt="Nisha Anthraper" /> : <RedStar />}
+        </div>
         <div>
           <h2 className="subtitle">Nisha Anthraper</h2>
           <p>Based in the United States.</p>
@@ -83,7 +92,7 @@ export function About() {
 
         <p className="title close-line">Open to conversations about UX leadership and building design teams.</p>
         <p className="close-links">
-          <a className="link" href="#contact">Get in touch →</a>
+          <Link className="link" href="/contact">Get in touch →</Link>
           <a className="link" href={LINKEDIN}>LinkedIn ↗</a>
         </p>
       </div>

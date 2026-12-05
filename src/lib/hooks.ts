@@ -1,29 +1,20 @@
-// Small React hooks: the hash router, the scroll-in entrance, and saved preferences.
-import { useEffect, useState } from 'react'
+'use client'
+// Small React hooks: the scroll-in entrance, and choices remembered in this browser.
+import { useEffect, useSyncExternalStore, type RefObject } from 'react'
 import { reduce } from './motion'
 
 /**
- * The page lives in the address after "#": #home, #about, #contact, or a case's slug.
- * Hash routes work on any static host (GitHub Pages, Vercel) with no server setup.
+ * Elements marked data-enter inside root fade up as they scroll into view, one after another.
+ * Runs again whenever a key in deps changes (a new tab, say).
+ *
+ * It only looks inside its own component (root), never the whole page: an effect runs once
+ * React has taken over that component's HTML, so this never touches HTML React hasn't
+ * reached yet. Touching it would cause a "hydration mismatch" error.
  */
-export function useHash() {
-  const read = () => (location.hash || '#home').slice(1)
-  const [hash, setHash] = useState(read)
+export function useEnter(root: RefObject<HTMLElement | null>, deps: unknown[] = []) {
   useEffect(() => {
-    const on = () => setHash(read())
-    addEventListener('hashchange', on)
-    return () => removeEventListener('hashchange', on)
-  }, [])
-  return hash
-}
-
-/**
- * Elements marked data-enter fade up as they scroll into view, one after another.
- * Runs again whenever a key in deps changes (a new page, a new tab).
- */
-export function useEnter(deps: unknown[]) {
-  useEffect(() => {
-    const els = [...document.querySelectorAll<HTMLElement>('[data-enter]:not(.in)')]
+    if (!root.current) return
+    const els = [...root.current.querySelectorAll<HTMLElement>('[data-enter]:not(.in)')]
     if (reduce || !('IntersectionObserver' in window)) {
       els.forEach((e) => e.classList.add('in'))
       return
@@ -46,22 +37,41 @@ export function useEnter(deps: unknown[]) {
   }, deps)
 }
 
-/** A value remembered in this browser (localStorage), such as the last tab chosen. */
+// Every useStored hook listens here, so a change re-renders the components that read it.
+const listeners = new Set<() => void>()
+const subscribe = (fn: () => void) => {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+const memory = new Map<string, string>() // used when the browser blocks localStorage
+const read = (key: string) => {
+  if (memory.has(key)) return memory.get(key)!
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * A value remembered in this browser (localStorage), such as the last tab chosen.
+ * The server has no localStorage, so it renders the fallback; the browser then
+ * switches to the saved value without a hydration error.
+ */
 export function useStored<T extends string>(key: string, fallback: T): [T, (v: T) => void] {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      return (localStorage.getItem(key) as T | null) ?? fallback
-    } catch {
-      return fallback
-    }
-  })
+  const value = useSyncExternalStore(
+    subscribe,
+    () => (read(key) as T | null) ?? fallback,
+    () => fallback,
+  )
   const set = (v: T) => {
-    setValue(v)
+    memory.set(key, v)
     try {
       localStorage.setItem(key, v)
     } catch {
-      /* private mode: keep it for this visit only */
+      /* private mode: the choice lasts only for this visit */
     }
+    listeners.forEach((fn) => fn())
   }
   return [value, set]
 }
