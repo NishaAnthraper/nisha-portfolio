@@ -185,7 +185,7 @@ export function Header() {
           <li><Link href="/">Home</Link></li>
           <li>
             <button type="button" aria-expanded={subOpen} onClick={() => setSubOpen(!subOpen)}>
-              Projects <Chevron size={18} />
+              Projects <Chevron size={14} />
             </button>
             <div className={'mm__sub' + (subOpen ? ' open' : '')}>
               {CASES.map((c) => (
