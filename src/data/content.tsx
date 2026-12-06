@@ -129,6 +129,7 @@ export const CASES: Case[] = [
         body: (
           <>
             <p>A selection of the program’s proofs of concept.</p>
+            <div className="t-wrap">
             <table className="t">
               <thead>
                 <tr><th>Proof of concept</th><th>The request</th><th>Outcome</th><th>Status</th></tr>
@@ -154,6 +155,7 @@ export const CASES: Case[] = [
                 </tr>
               </tbody>
             </table>
+            </div>
           </>
         ),
       },

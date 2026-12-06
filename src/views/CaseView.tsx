@@ -208,7 +208,7 @@ export function CaseView({ slug }: { slug: string }) {
 
       <div className="case-body">
         <nav className="toc" aria-label="Contents">
-          <span className="label" style={{ marginBottom: 8 }}>Contents</span>
+          <span className="label">Contents</span>
           {c.chapters.map((h, k) => (
             <a href={'#ch-' + k} onClick={toChapter(k)} className={k === current ? 'on' : undefined} key={h.h}>
               <i>{pad(k + 1)}</i>
